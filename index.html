@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws: data: blob:; media-src 'self' blob:">
+  <title>Chibi Pac-Party</title>
+  <link rel="icon" href="./icon.png">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #ffc4d4; }
+    #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+    #ui { position: fixed; inset: 0; }
+    #wipe { position: fixed; inset: 0; pointer-events: none; z-index: 50; background: #ff9ec8; visibility: hidden; clip-path: circle(0% at 50% 50%); transition: clip-path .34s cubic-bezier(.5, 0, .3, 1), visibility 0s .34s; }
+    #wipe.on { visibility: visible; clip-path: circle(75% at 50% 50%); pointer-events: auto; transition-delay: 0s; }
+    #boot { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: #ffc4d4; transition: opacity .4s; }
+    #boot.gone { opacity: 0; pointer-events: none; }
+    #boot i { width: 92px; height: 92px; border-radius: 50%; background: conic-gradient(from 135deg, #ffd95a 0 270deg, transparent 0); animation: chomp .36s infinite alternate ease-in-out; }
+    #boot p { position: absolute; bottom: 12%; margin: 0; padding: 0 2rem; font: 600 18px/1.5 system-ui, sans-serif; color: #5a2a4c; text-align: center; white-space: pre-line; }
+    @keyframes chomp { to { background: conic-gradient(from 95deg, #ffd95a 0 350deg, transparent 0); } }
+  </style>
+</head>
+<body>
+  <canvas id="view" tabindex="0"></canvas>
+  <div id="ui"></div>
+  <div id="wipe"></div>
+  <div id="boot"><i></i><p></p></div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

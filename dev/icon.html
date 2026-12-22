@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>icon</title><style>body{margin:0;background:transparent}canvas{display:block}</style>
+<script type="module">
+// The app icon: a chibi bursting out of a strawberry-pink tile. tools/make_icon.mjs saves the canvas.
+import * as THREE from 'three';
+import { renderPortrait } from '../src/render/chibi/index.ts';
+window.__ready = false;
+const id = new URLSearchParams(location.search).get('id') ?? 'chonk';
+const N = 1024;
+const c = Object.assign(document.createElement('canvas'), { width: N, height: N });
+document.body.append(c);
+const g = c.getContext('2d');
+const tile = (m, r) => { g.beginPath(); g.roundRect(m, m, N - 2 * m, N - 2 * m, r); };
+const grad = g.createLinearGradient(0, 0, 0, N);
+grad.addColorStop(0, '#ffb3d4'); grad.addColorStop(1, '#ff7db8');
+tile(56, 210); g.fillStyle = grad; g.fill(); g.save(); g.clip();
+const n = 8, s = N / n;
+for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if ((x + y) % 2) { g.fillStyle = 'rgba(255,255,255,.16)'; g.fillRect(x * s, y * s, s, s); }
+// a trail of pearls leading to the mouth
+for (const [x, y, r] of [[128, 860, 44], [250, 915, 48], [386, 945, 52]]) {
+  const p = g.createRadialGradient(x - r * .3, y - r * .35, r * .1, x, y, r);
+  p.addColorStop(0, '#fffbe0'); p.addColorStop(.4, '#ffd95a'); p.addColorStop(1, '#f0a020');
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = p; g.fill(); g.lineWidth = 9; g.strokeStyle = '#7a3a2a'; g.stroke();
+}
+g.restore();
+tile(56, 210); g.lineWidth = 26; g.strokeStyle = '#fff'; g.stroke();
+const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true });
+const img = new Image(); img.src = renderPortrait(r, id, 'happy', 1024); await img.decode();
+g.drawImage(img, 42, 22, N - 84, N - 84);
+window.__png = c.toDataURL('image/png');
+window.__ready = true;
+</script>

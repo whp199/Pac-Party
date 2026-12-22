@@ -1,0 +1,42 @@
+{
+  "name": "pac-party",
+  "productName": "Chibi Pac-Party",
+  "version": "1.0.0",
+  "description": "Chomp sweets, collect friends and hug the gloom away. A standalone game based on JungleKit's Chibi Pac-Party scene.",
+  "license": "AGPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "desktopName": "pac-party.desktop",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "icon": "node tools/make_icon.mjs",
+    "start": "vite build && electron .",
+    "dist": "npm run typecheck && npm run build && electron-builder --linux --win && npm run source",
+    "source": "tar -czf release/Pac-Party-$npm_package_version-source.tar.gz --exclude-vcs --exclude=./node_modules --exclude=./dist-web --exclude=./release --exclude=*.log --transform=s,^\\.,pac-party-$npm_package_version, ."
+  },
+  "dependencies": {
+    "@fontsource/fredoka": "5.3.1",
+    "@fontsource/m-plus-rounded-1c": "5.3.1",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0",
+    "electron": "45.3.3",
+    "electron-builder": "26.18.0",
+    "puppeteer-core": "26.3.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "author": "The JungleKit authors",
+  "homepage": "https://github.com/whp199/Pac-Party",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whp199/Pac-Party.git"
+  },
+  "bugs": "https://github.com/whp199/Pac-Party/issues"
+}

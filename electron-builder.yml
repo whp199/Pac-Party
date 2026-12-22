@@ -1,0 +1,48 @@
+appId: io.github.pacparty.game
+productName: Chibi Pac-Party
+copyright: AGPL-3.0-or-later
+electronVersion: 45.3.3
+directories:
+  output: release
+  buildResources: build
+files:
+  - electron/main.cjs
+  - electron/preload.cjs
+  - electron/icon.png
+  - dist-web/**/*
+  - package.json
+  - "!node_modules/**/*"
+# readable next to the program, as the licences ask
+extraFiles:
+  - licenses
+  - from: LICENSE
+    to: LICENSE.txt
+asar: true
+electronLanguages: [en-US]
+npmRebuild: false
+afterPack: electron/after-pack.cjs
+publish: null
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+  executableName: pac-party
+  category: Game
+  synopsis: Chomp sweets, collect friends and hug the gloom away
+  icon: build/icon.png
+  desktop:
+    entry:
+      StartupWMClass: pac-party
+appImage:
+  artifactName: Pac-Party-${version}-x86_64.AppImage
+win:
+  target:
+    - target: portable
+      arch: [x64]
+  icon: build/icon.ico
+  signAndEditExecutable: true
+portable:
+  artifactName: Pac-Party-${version}.exe
+  # A folder of its own for every start. With a fixed name a second double-click deletes the files of the game
+  # that is running, and `false`, whatever the documentation says, is a fixed name too.
+  unpackDirName: true

@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>toon</title><style>body{margin:0;background:#c58ae0}</style>
+<script type="module">
+import * as THREE from 'three';
+import { toon, addOutline } from '../src/render/toon.ts';
+window.__ready = false;
+const r = new THREE.WebGLRenderer({ antialias: true, alpha: true }); r.setSize(innerWidth, innerHeight); document.body.append(r.domElement);
+const gl = r.getContext(); const ext = gl.getExtension('WEBGL_debug_renderer_info');
+console.log('gpu', ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '?');
+const s = new THREE.Scene(); const c = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, .1, 50); c.position.set(0, 2, 4); c.lookAt(0, .4, 0);
+s.add(new THREE.HemisphereLight('#e8d0f4', '#d890a8', 1.4)); const d = new THREE.DirectionalLight('#fff0e0', 2.4); d.position.set(-2, 4, 3); s.add(d);
+['#48c0ff', '#ff7a26', '#fff3ec', '#26324d'].forEach((col, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.42, 48, 32), toon({ color: col })); m.position.set(i * 1 - 1.5, .42, 0); addOutline(m); s.add(m); });
+r.render(s, c); window.__ready = true;
+</script>
