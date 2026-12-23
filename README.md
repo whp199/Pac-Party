@@ -4,6 +4,10 @@ Chomp every sweet, hug your friends into a party line and cheer up the gloomies.
 A standalone game for Linux and Windows, based on scene 9, "Chibi Pac-Party", of
 [JungleKit](https://github.com/whp199/JungleKit).
 
+[![Trailer preview: chomping sweets, hugging friends and gloomies, special moves, two players](docs/trailer.webp)](https://github.com/whp199/Pac-Party/releases/download/v1.0.0/Pac-Party-trailer.mp4)
+
+**[Get the full trailer](https://github.com/whp199/Pac-Party/releases/download/v1.0.0/Pac-Party-trailer.mp4)** (45 seconds, with sound, MP4)
+
 ![Title screen, Pac-Claude, and hugs in the bakery, the arcade and the garden](docs/gallery.jpg)
 
 ## Play
