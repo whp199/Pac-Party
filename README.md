@@ -4,6 +4,9 @@ Chomp every sweet, hug your friends into a party line and cheer up the gloomies.
 A standalone game for Linux and Windows, based on scene 9, "Chibi Pac-Party", of
 [JungleKit](https://github.com/whp199/JungleKit).
 
+*This is an unofficial fan project. It is not affiliated with, endorsed by or sponsored by Bandai Namco, the
+owner of PAC-MAN, or any of the companies whose AI models inspired the chibis. Their names and trademarks belong to them.*
+
 [![Trailer preview: chomping sweets, hugging friends and gloomies, special moves, two players](docs/trailer.webp)](https://github.com/whp199/Pac-Party/releases/download/v1.0.0/Pac-Party-trailer.mp4)
 
 **[Get the full trailer](https://github.com/whp199/Pac-Party/releases/download/v1.0.0/Pac-Party-trailer.mp4)** (45 seconds, with sound, MP4)
